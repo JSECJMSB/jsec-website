@@ -486,11 +486,12 @@ footer li{font-size:13.5px;margin-bottom:10px;color:rgba(241,236,221,0.85);}
 .footer-bottom{border-top:1px solid rgba(241,236,221,0.15);padding-top:22px;display:flex;justify-content:space-between;font-size:12px;color:rgba(241,236,221,0.5);flex-wrap:wrap;gap:8px;}
 .footer-bottom{align-items:center;}
 /* floating Curious Monkey Media badge */
-.cmm-float{position:fixed;left:18px;bottom:var(--cmm-bottom,18px);z-index:43;display:inline-flex;align-items:center;gap:8px;padding:4px 13px 4px 5px;background:var(--forest);border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.2);color:#F5F1E8;font-size:13px;font-weight:600;line-height:1.2;text-decoration:none;transition:color .2s;}
-.cmm-float:hover,.cmm-float:focus-visible{color:#F4D35E;}
-.cmm-float img{width:30px;height:30px;display:block;mix-blend-mode:screen;filter:contrast(1.45);}
-.footer-bottom{padding-bottom:64px;}
-@media (max-width:900px){.cmm-float{left:12px;padding:3px 10px 3px 4px;font-size:12px;gap:6px;}.cmm-float img{width:26px;height:26px;}}
+.cmm-float{position:fixed;left:12px;bottom:var(--cmm-bottom,12px);z-index:43;display:inline-flex;align-items:center;gap:6px;padding:3px;background:var(--forest);border-radius:999px;color:#F5F1E8;opacity:.6;font-size:12px;font-weight:600;line-height:1.2;text-decoration:none;}
+.cmm-float img{width:26px;height:26px;display:block;mix-blend-mode:screen;filter:contrast(1.45);}
+.cmm-float span{display:none;}
+.cmm-float:hover,.cmm-float:focus-visible{opacity:1;padding-right:11px;}
+.cmm-float:hover span,.cmm-float:focus-visible span{display:inline;}
+.footer-bottom{padding-bottom:40px;}
 
 /* ============ RESPONSIVE ============ */
 @media (max-width:1020px){
@@ -1565,7 +1566,7 @@ document.querySelectorAll('[data-pf-gallery]').forEach(function(g){
   var b=document.querySelector('.cmm-float');
   function place(){
     /* sit above the countdown bar when they would overlap */
-    var cd=document.querySelector('.home-countdown'),y=18;
+    var cd=document.querySelector('.home-countdown'),y=12;
     if(cd&&!cd.classList.contains('cd-hidden')&&getComputedStyle(cd).display!=='none'){var r=cd.getBoundingClientRect();if(r.height&&r.top<innerHeight&&r.left<b.offsetLeft+b.offsetWidth+12)y=innerHeight-r.top+12;}
     b.style.setProperty('--cmm-bottom',y+'px');
   }
